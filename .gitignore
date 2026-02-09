@@ -1,0 +1,16 @@
+# ESPHome
+/.esphome/
+/secrets.yaml
+/config.yaml
+
+# Python
+__pycache__/
+venv/
+.venv/
+
+# macOS
+.DS_Store
+
+#AI
+.cursor
+.claude

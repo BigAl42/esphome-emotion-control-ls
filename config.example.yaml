@@ -1,0 +1,129 @@
+# Example ESPHome config for Emotion Control L&S CC2500 gateway.
+# Copy to config.yaml and create secrets.yaml with: wifi_ssid, wifi_password,
+# api_encryption_key, ota_password. Do not commit secrets.yaml.
+
+esphome:
+  name: "emotion-control-ls-gateway"
+  friendly_name: Emotion Control L&S Gateway
+
+esp8266:
+  board: d1_mini
+
+logger:
+  level: DEBUG
+  logs:
+    emotion_control_ls: DEBUG
+    spi.esp8266: DEBUG
+    component: INFO
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  min_auth_mode: WPA2
+  ap:
+    ssid: "Emotion-Gateway-Fallback"
+    password: !secret ota_password
+
+captive_portal:
+
+external_components:
+  - source: components/
+    components: [emotion_control_ls]
+
+spi:
+  clk_pin: GPIO14
+  mosi_pin: GPIO13
+  miso_pin: GPIO12
+
+emotion_control_ls:
+  id: emotion_radio
+  cs_pin: GPIO15
+  skip_chip_id_check: true
+  output_power: 0xFF
+  repeats: 7
+  repeat_delay_ms: 10
+  remote_id: 0x8A94
+  channel: 0x10
+  sniffer_mode: false
+  dim_up_cmd: 0x11
+  dim_down_cmd: 0x21
+
+output:
+  - platform: template
+    id: emotion_brightness
+    type: float
+    write_action:
+      - lambda: |-
+          if (state <= 0) {
+            id(emotion_radio)->send_replay_off();
+          } else {
+            id(emotion_radio)->send_replay_cmd01();
+          }
+  - platform: template
+    id: emotion_color_temp
+    type: float
+    write_action:
+      - lambda: |-
+          uint8_t b6 = (uint8_t)((1.0f - state) * 255);
+          id(emotion_radio)->send_color_temp_b6(b6);
+
+button:
+  - platform: template
+    name: "Light Toggle"
+    id: light_toggle
+    on_press:
+      - lambda: |-
+          id(emotion_radio)->send_replay_toggle();
+  - platform: template
+    name: "Dim Up"
+    id: dim_up
+    on_press:
+      - lambda: |-
+          id(emotion_radio)->send_replay_dim_up();
+  - platform: template
+    name: "Dim Down"
+    id: dim_down
+    on_press:
+      - lambda: |-
+          id(emotion_radio)->send_replay_dim_down();
+  - platform: template
+    name: "Warm White"
+    id: warm_white
+    on_press:
+      - lambda: |-
+          id(emotion_radio)->send_color_temp_b6(0);
+  - platform: template
+    name: "Cold White"
+    id: cold_white
+    on_press:
+      - lambda: |-
+          id(emotion_radio)->send_color_temp_b6(255);
+
+number:
+  - platform: template
+    name: "Color (0-255)"
+    id: color_value
+    optimistic: true
+    min_value: 0
+    max_value: 255
+    step: 1
+    set_action:
+      - lambda: |-
+          id(emotion_radio)->send_color_temp_b6((uint8_t) x);
+
+light:
+  - platform: color_temperature
+    name: "Light (Emotion)"
+    id: emotion_light
+    brightness: emotion_brightness
+    color_temperature: emotion_color_temp
+    cold_white_color_temperature: 6536 K
+    warm_white_color_temperature: 2000 K
