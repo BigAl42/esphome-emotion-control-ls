@@ -17,11 +17,11 @@ ESPHome custom component and config to control **Emotion Control L&S** RF lights
 ## Quick start
 
 1. **Clone** this repo (or add the `components/emotion_control_ls` folder to your ESPHome project).
-2. **Secrets:** Create a `secrets.yaml` in the project root (never commit it). Required entries:
+2. **Secrets:** Create a `secrets.yaml` in the project root. Never commit `secrets.yaml` or `config.yaml`; both are in `.gitignore`. Required entries in `secrets.yaml`:
    - `wifi_ssid`, `wifi_password` – WiFi credentials
    - `api_encryption_key` – ESPHome API encryption key (e.g. from ESPHome dashboard)
    - `ota_password` – OTA update password (used for fallback AP as well if you reference it there)
-3. **Config:** Copy [config.example.yaml](config.example.yaml) to `config.yaml` and adjust board, pins, and `emotion_control_ls` options (e.g. `remote_id`, `channel`, `dim_up_cmd` / `dim_down_cmd` if you use the sniffer to discover them).
+3. **Config:** Copy [config.example.yaml](config.example.yaml) to `config.yaml` and adjust board, pins, and `emotion_control_ls` options. Set **`remote_id`** and **`channel`** to match your remote (use sniffer mode to discover them; see [docs/hardware.md](docs/hardware.md)). Optionally set `dim_up_cmd` / `dim_down_cmd` after capturing from the sniffer.
 4. **Build & flash:**  
    `esphome run config.yaml --device /dev/cu.usbserial-XXXX`  
    (Replace with your serial port.)
@@ -38,6 +38,7 @@ ESPHome custom component and config to control **Emotion Control L&S** RF lights
 - `config.yaml` – Main ESPHome configuration (use `!secret` for all secrets).
 - `config.example.yaml` – Example config with no real credentials.
 - `docs/hardware.md` – Wiring, frame format, sniffer, and troubleshooting.
+- Optional: [qmd.md](qmd.md) for local search/indexing with [QMD](https://github.com/tobi/qmd) (Bun, `qmd embed`).
 
 ## Changelog
 
