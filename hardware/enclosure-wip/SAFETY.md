@@ -20,7 +20,7 @@ The current enclosure is useful for fit and layout tests, but the following prop
 - resistance to tracking/CTI of printed plastic surfaces
 - real creepage and clearance distances after wiring
 - mechanical retention of all mains-carrying parts
-- protection against accidental contact when the lid is opened
+- effectiveness of the internal insulating cover and protection against accidental contact when the lid is opened
 - strain relief for the exact cable and plug/inlet combination
 - heat behavior of the HLK-PM01 and input-protection parts inside the closed box
 
@@ -41,7 +41,7 @@ Treat it as a prototype only and improve it in at least these ways:
 5. Mechanically fix every board and cable so no part can move onto the HLK-PM01 input pins.
 6. Keep the low-voltage and mains wiring separated; cross only through the planned divider passage with short, controlled routing.
 7. Keep the CC2500 antenna area free of wires, screws, and the mains supply.
-8. Use a warning label with the standard electricity hazard symbol (for example ISO 7010 W012) in addition to the printed `GEFAHR 230V` marking.
+8. Use a warning label with the standard electricity hazard symbol (for example ISO 7010 W012) in addition to the raised pictogram in the outer lid.
 9. If printing anyway, consider filament advertised as flame-retardant/UL94 V-0, but remember that printed parts are not automatically certified merely because the raw filament carries a rating.
 10. Do not leave the device unattended during initial powered testing and do not perform mains tests without qualified review.
 
@@ -61,9 +61,9 @@ The improved version requires more space and should be planned before finalizing
 
 ## Marking recommendations
 
-The current lid includes raised `GEFAHR 230V` text. For better visibility:
+The current lid includes a raised electricity-hazard pictogram. For better visibility:
 
-- paint the raised letters red or use a filament color-change at the lid text layers
+- paint the raised pictogram red/yellow or use a filament color-change at the pictogram layers
 - add a red/yellow adhesive electricity-hazard label on the outer lid
-- add a second warning label on the internal HV cover once that cover exists
+- add a second warning label or red marking on the internal HV cover
 - mark the HV side of the internal divider permanently as `230V`

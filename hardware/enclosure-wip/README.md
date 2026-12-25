@@ -13,27 +13,28 @@ This folder contains the current parametric enclosure concept for the ESPHome Em
 
 ## Status
 
-**Version v0.3-WIP — mechanical prototype only.** The design is suitable for checking fit, printability, and layout. It is not ready for permanent mains operation.
+**Version v0.4-WIP — mechanical prototype only.** The design is suitable for checking fit, printability, and layout. It is not ready for permanent mains operation.
 
 Implemented:
 
 - separated HV supply bay and low-voltage electronics bay
 - HLK-PM01 perimeter frame with space for protruding pins
-- carrier area for fuse + MOV protection board
+- carrier area for fuse + MOV protection board with end stops
+- separate red insulating cover over the HV bay, screw-mounted on four internal posts
+- reinforced **M12 cable-gland opening** with Ø 12.2 mm bore; final gland must match the actual cable
 - cable-tie anchor near the AC entry
 - D1 mini support rails with front USB opening
 - CC2500 support pad with the antenna area kept clear
-- divider passage for 5 V/GND wiring
-- screw-down lid with raised `GEFAHR 230V` marking
+- reduced divider passage for 5 V/GND wiring plus internal wire-guide ribs
+- screw-down lid with raised electricity-hazard pictogram
 - ventilation slots on the low-voltage side
 
 Important open items:
 
 - exact fuse holder/carrier-board footprint and mounting method
-- exact AC input method: fixed cable + gland versus panel-mount IEC inlet
+- exact cable type/outer diameter and matching M12 cable gland
 - final creepage/clearance review for the real wiring layout
-- board retention: the current rails/pads position the boards but do not yet clamp or screw them down
-- internal insulating cover over the complete HV bay
+- board retention is improved but still not a final positive locking/screwing concept for every board
 - print-material suitability and flammability assessment
 - review by a qualified electrician before any mains-voltage test
 
@@ -44,7 +45,9 @@ Important open items:
 
 ## Placement diagram
 
-![Placement diagram](diagrams/einbauplan-v0.3.png)
+![Placement diagram](diagrams/einbauplan-v0.4.png)
+
+![Internal HV cover](renders/enclosure-hv-cover.png)
 
 ## Files
 
@@ -52,13 +55,16 @@ Important open items:
 - `exports/` — generated STL and 3MF files
 - `renders/` — preview renderings
 - `drawings/enclosure.svg` — generated drawing/blueprint output
-- `diagrams/einbauplan-v0.3.png` — annotated placement and wiring diagram
+- `diagrams/einbauplan-v0.4.png` — annotated placement and wiring diagram
 
 Useful print files:
 
 - `exports/base.3mf` / `exports/base.stl` — enclosure base only
 - `exports/lid.3mf` / `exports/lid.stl` — lid only
-- `exports/enclosure-print-plate.3mf` / `.stl` — base and lid arranged as one print plate
+- `exports/hv-cover.3mf` / `exports/hv-cover.stl` — internal HV cover only
+- `exports/enclosure-print-plate.3mf` / `.stl` — base, lid, and HV cover arranged as one print plate
+
+The combined print plate is approximately **196 × 136 mm**. Use the individual exports if that does not fit your printer bed.
 
 ## Regenerating the model
 
@@ -74,4 +80,4 @@ sculta eval --strict --critique --profile print --scene \
   model/enclosure.sculta
 ```
 
-Individual base/lid exports currently require small temporary script variants that delete the other part before export.
+Individual part exports currently require small temporary script variants that remove the other parts and place the exported part at Z=0.
