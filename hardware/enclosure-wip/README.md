@@ -13,7 +13,7 @@ This folder contains the current parametric enclosure concept for the ESPHome Em
 
 ## Status
 
-**Version v0.4-WIP — mechanical prototype only.** The design is suitable for checking fit, printability, and layout. It is not ready for permanent mains operation.
+**Version v0.5-WIP — mechanical prototype only.** The design is suitable for checking fit, printability, and layout. It is not ready for permanent mains operation.
 
 Implemented:
 
@@ -26,6 +26,8 @@ Implemented:
 - D1 mini support rails with front USB opening
 - CC2500 support pad with the antenna area kept clear
 - reduced divider passage for 5 V/GND wiring plus internal wire-guide ribs
+- reinforced corner bosses and triangular divider-support gussets
+- recessed screw-head seats in the outer lid and HV cover
 - screw-down lid with raised electricity-hazard pictogram
 - ventilation slots on the low-voltage side
 
@@ -42,10 +44,11 @@ Important open items:
 
 - [SAFETY.md](SAFETY.md) — hazard warning, disclaimer, and safer construction options
 - [BOM.md](BOM.md) — proposed parts list for minimum and improved builds
+- [PRINTING.md](PRINTING.md) — print orientation, slicing, fit checks, and assembly sequence
 
 ## Placement diagram
 
-![Placement diagram](diagrams/einbauplan-v0.4.png)
+![Placement diagram](diagrams/einbauplan-v0.5.png)
 
 ![Internal HV cover](renders/enclosure-hv-cover.png)
 
@@ -55,7 +58,7 @@ Important open items:
 - `exports/` — generated STL and 3MF files
 - `renders/` — preview renderings
 - `drawings/enclosure.svg` — generated drawing/blueprint output
-- `diagrams/einbauplan-v0.4.png` — annotated placement and wiring diagram
+- `diagrams/einbauplan-v0.5.png` — annotated placement and wiring diagram
 
 Useful print files:
 

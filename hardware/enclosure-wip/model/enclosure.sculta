@@ -1,5 +1,7 @@
 units("mm")
 
+def gusset(len, h, t) = extrude2d([(0, 0), (len, 0), (0, h)], -t/2, t/2) | rot(90, 0, 0)
+
 # Parametric first-pass enclosure for:
 # - Wemos/Lolin D1 mini ESP8266, assumed 34.2 x 25.6 mm
 # - CC2500 module, 12.2 x 18.5 x 2.2 mm
@@ -44,7 +46,7 @@ assert clearance(_hlk_ref, _d1_ref) >= 18.0, "HLK and D1 envelopes too close"
 assert clearance(_hlk_ref, _cc_ref) >= 18.0, "HLK and CC2500 envelopes too close"
 
 # Base shell and internal features
-_bosses = cyl(2.8, 26, segs=32, at=[
+_bosses = cyl(3.2, 26, segs=32, at=[
   (-screw_x, -screw_y, 15),
   (-screw_x, screw_y, 15),
   (screw_x, -screw_y, 15),
@@ -57,6 +59,12 @@ _pilot_holes = cyl(1.1, 14, segs=24, at=[
   (screw_x, screw_y, 21)
 ])
 _divider = box(2, 58, 24, at=(divider_x, 0, 14))
+_divider_gussets = union([
+  gusset(8, 10, 2) | move(divider_x + 0.8, -20, 2),
+  gusset(8, 10, 2) | move(divider_x + 0.8, 20, 2),
+  gusset(8, 10, 2) | mirror(x) | move(divider_x - 0.8, -20, 2),
+  gusset(8, 10, 2) | mirror(x) | move(divider_x - 0.8, 20, 2)
+])
 _d1_rails = box(2.5, 30, 3, at=[(7.5, -11, 3.5), (28.5, -11, 3.5)])
 _cc_pad = box(16, 22, 2, at=(44, 11, 3))
 _hlk_frame = box(38, 24, 7, at=(-40, 0, 5.5))
@@ -91,6 +99,7 @@ _base_shell = box(outer_l, outer_w, base_h, z0=0)
 base = _base_shell
   | add(_bosses)
   | add(_divider)
+  | add(_divider_gussets)
   | add(_d1_rails)
   | add(_cc_pad)
   | add(_hlk_frame)
@@ -116,6 +125,12 @@ _lid_holes = cyl(1.6, 10, segs=24, at=[
   (screw_x, -screw_y, 29),
   (screw_x, screw_y, 29)
 ])
+_lid_head_recesses = cyl(2.75, 1.8, segs=32, at=[
+  (-screw_x, -screw_y, 30.7),
+  (-screw_x, screw_y, 30.7),
+  (screw_x, -screw_y, 30.7),
+  (screw_x, screw_y, 30.7)
+])
 # Raised electricity-hazard pictogram: triangular warning outline plus lightning bolt.
 # The shapes sink 0.4 mm into the lid so the pictogram fuses cleanly and rises 0.4 mm.
 _warning_triangle = extrude2d([(-13, -9), (13, -9), (0, 13)], 30.6, 31.4)
@@ -128,6 +143,7 @@ _lid_asm = box(outer_l, outer_w, 3, z0=28)
   | add(_warning_triangle)
   | add(_warning_bolt)
   | cut(_lid_holes)
+  | cut(_lid_head_recesses)
   | mat("lid_bluegray", color=(0.34, 0.48, 0.62), metallic=0.0, roughness=0.55)
 
 lid = _lid_asm | move(0, 72, -28)
@@ -140,6 +156,7 @@ cover_w = 56
 cover_z = 23
 _cover_holes = cyl(1.4, 5, segs=24, at=[(x, y, cover_z + 1.5) for (x, y) in _hv_post_positions])
 _cover_boss_clearance = cyl(4.5, 5, segs=32, at=[(-60, -26, cover_z + 1.5), (-60, 26, cover_z + 1.5)])
+_cover_head_recesses = cyl(2.1, 1.8, segs=32, at=[(x, y, cover_z + 1.3) for (x, y) in _hv_post_positions])
 _cover_text = text3d("230V", size=4, depth=0.5) | move(-36.5, 8, cover_z + 1.2)
 _cover_handle = box(14, 5, 1.2, z0=cover_z + 1.6) | move(-36.5, -20, 0)
 _cover_asm = box(cover_l, cover_w, 1.6, z0=cover_z)
@@ -148,6 +165,7 @@ _cover_asm = box(cover_l, cover_w, 1.6, z0=cover_z)
   | add(_cover_handle)
   | cut(_cover_holes)
   | cut(_cover_boss_clearance)
+  | cut(_cover_head_recesses)
   | mat("hv_cover_red", color=(0.62, 0.06, 0.04), metallic=0.0, roughness=0.58)
 
 hv_cover = _cover_asm | move(140, 0, -cover_z)

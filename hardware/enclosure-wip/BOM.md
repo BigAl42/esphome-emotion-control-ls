@@ -60,11 +60,11 @@ Option B is mechanically cleaner but needs more rear-panel space. Option A is sm
 
 | Qty | Part | Notes |
 |---:|---|---|
-| 4 | Lid screws | Current model assumes M2.5 self-tapping screws |
+| 4 | Lid screws | Current model assumes M2.5 self-tapping screws; shallow recesses are sized for typical pan/socket heads |
 | optional | M2.5 heat-set inserts + machine screws | Better for repeated opening/closing than self-tapping directly in plastic |
 | 1 set | M2/M2.5 board screws, standoffs, or retention straps | Still needed because the rails/pads/end stops do not positively lock every board |
-| 1 | Internal HV insulating cover | Modeled as a separate printed part in v0.4; preferably print in red or another warning color |
-| 4 | M2 screws for HV cover | Current concept uses four internal posts; likely M2 × 8–10 mm self-tapping, verify after print |
+| 1 | Internal HV insulating cover | Modeled as a separate printed part in v0.5; preferably print in red or another warning color |
+| 4 | M2 screws for HV cover | Current concept uses four internal posts and recessed heads; likely M2 × 8–10 mm self-tapping, verify after print |
 | 1 | Electricity hazard label | Standard symbol, for example ISO 7010 W012 |
 | optional | Red paint/marker or red filament | Highlight the raised electricity-hazard pictogram and internal HV cover |
 
