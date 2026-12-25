@@ -68,7 +68,7 @@ _hv_post_positions = [(-55.5, -23), (-55.5, 23), (-14, -23), (-14, 23)]
 _hv_cover_posts = cyl(2.2, 20.8, segs=32, at=[(x, y, 12.4) for (x, y) in _hv_post_positions])
 _hv_cover_pilots = cyl(0.9, 9.5, segs=24, at=[(x, y, 18.15) for (x, y) in _hv_post_positions])
 _ac_entry_reinforcement = cyl(9, 3, segs=48, axis=y, at=(-40, 30.5, 12))
-_prot_end_stops = box(34, 1.6, 6, at=[(-35, -28, 5), (-35, -12.8, 5)])
+_prot_end_stops = box(34, 1.6, 6, at=[(-35, -28, 5), (-35, -12.2, 5)])
 _wire_guide = box(1.6, 16, 5, at=[(-24, 19, 4.5), (-54, 15, 4.5)])
 
 assert clearance(_hv_cover_posts, _hlk_ref) >= 4.0, "HV cover posts collide with HLK envelope"
