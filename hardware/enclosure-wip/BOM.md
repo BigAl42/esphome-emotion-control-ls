@@ -15,9 +15,9 @@ This is a planning BOM, not a final audited parts list. Verify ratings, dimensio
 
 | Qty | Part | Example specification | Notes |
 |---:|---|---|---|
-| 1 | F1 fuse | 1 A / 250 VAC, slow-blow, TE5 radial | In the line/phase conductor; example: Littelfuse 39211000000 or equivalent |
-| 1 | MOV1 | 10D561K, 10 mm disc | After the fuse across L/N; example: Bourns MOV-10D561K or equivalent |
-| 1 | Small carrier/perfboard | approx. 32 × 14 mm in current layout | Final footprint depends on fuse/MOV lead spacing |
+| 2 | F1/F2 fuses | 1 A / 250 VAC, slow-blow, TE5 radial | One in each incoming conductor because Euro/Schuko plugs are not polarized; example: Littelfuse 39211000000 or equivalent |
+| 1 | MOV1 | 10D561K, 10 mm disc | After the two fuses across both incoming conductors; example: Bourns MOV-10D561K or equivalent |
+| 1 | Small carrier/perfboard | approx. 32 × 14 mm in current layout | Very tight with two TE5 fuses plus MOV; verify final footprint and lead spacing before assembly |
 
 ## Improved input protection
 

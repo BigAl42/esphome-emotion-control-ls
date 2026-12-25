@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="680" viewBox="0 0 1100 680">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="550" y="38" font-family="Arial, Helvetica, sans-serif" font-size="24" text-anchor="middle" font-weight="bold" fill="#222">230-V-Eingang mit Sicherung, MOV und HLK-PM01</text>
-<text x="550" y="64" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#555">Passungs- und Verdrahtungskonzept v0.1 — kein geprüfter Elektroendausbau</text>
+<text x="550" y="38" font-family="Arial, Helvetica, sans-serif" font-size="24" text-anchor="middle" font-weight="bold" fill="#222">230-V-Eingang zweiseitig abgesichert mit MOV und HLK-PM01</text>
+<text x="550" y="64" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#555">Passungs- und Verdrahtungskonzept v0.2 — kein geprüfter Elektroendausbau</text>
 <rect x="35" y="82" width="620" height="475" rx="10" fill="#fff8f6" stroke="#c62828" stroke-width="2" stroke-dasharray="8 6"/>
 <text x="52" y="108" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="bold" fill="#b71c1c">230-VAC-Bereich — vollständig unter der roten HV-Abdeckung</text>
 <rect x="680" y="82" width="385" height="475" rx="10" fill="#f6fbff" stroke="#1565c0" stroke-width="2" stroke-dasharray="8 6"/>
 <text x="697" y="108" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="start" font-weight="bold" fill="#0d47a1">Niederspannungsbereich 5 V / 3,3 V</text>
 <rect x="54" y="150" width="52" height="190" rx="8" fill="#eeeeee" stroke="#555" stroke-width="2"/>
 <text x="80" y="132" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Netzleitung</text>
-<text x="80" y="176" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#6d4c41">L</text>
-<text x="80" y="316" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#0d47a1">N</text>
+<text x="80" y="176" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#6d4c41">A</text>
+<text x="80" y="316" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#0d47a1">B</text>
 <text x="80" y="356" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#555">2 × 0,75 mm²</text>
 <line x1="106" y1="180" x2="188" y2="180" stroke="#795548" stroke-width="3" stroke-linecap="round"/>
 <rect x="188" y="158" width="92" height="44" rx="2" fill="#ffffff" stroke="#222" stroke-width="2"/>
@@ -18,7 +18,13 @@
 <text x="234" y="148" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">F1</text>
 <text x="234" y="222" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">1 A / 250 VAC, träge</text>
 <line x1="280" y1="180" x2="500" y2="180" stroke="#795548" stroke-width="3" stroke-linecap="round"/>
-<line x1="106" y1="310" x2="500" y2="310" stroke="#1565c0" stroke-width="3" stroke-linecap="round"/>
+<line x1="106" y1="310" x2="188" y2="310" stroke="#1565c0" stroke-width="3" stroke-linecap="round"/>
+<rect x="188" y="288" width="92" height="44" rx="2" fill="#ffffff" stroke="#222" stroke-width="2"/>
+<line x1="188" y1="310" x2="280" y2="310" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+<line x1="200" y1="324" x2="268" y2="296" stroke="#222" stroke-width="1.5" stroke-linecap="round"/>
+<text x="234" y="278" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">F2</text>
+<text x="234" y="356" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">1 A / 250 VAC, träge</text>
+<line x1="280" y1="310" x2="500" y2="310" stroke="#1565c0" stroke-width="3" stroke-linecap="round"/>
 <circle cx="350" cy="180" r="4" fill="#222"/>
 <circle cx="350" cy="310" r="4" fill="#222"/>
 <line x1="350" y1="180" x2="350" y2="222" stroke="#222" stroke-width="2" stroke-linecap="round"/>
@@ -28,11 +34,10 @@
 <line x1="334" y1="270" x2="366" y2="230" stroke="#222" stroke-width="1.6"/>
 <text x="390" y="246" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="start" font-weight="bold" fill="#222">MOV1</text>
 <text x="390" y="264" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#222">10D561K</text>
-<text x="350" y="344" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#555">hinter F1 zwischen L und N</text>
 <rect x="500" y="140" width="150" height="200" rx="4" fill="#f2f2f2" stroke="#222" stroke-width="2.5"/>
 <text x="575" y="166" font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" font-weight="bold" fill="#222">HLK-PM01</text>
-<text x="518" y="184" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#222">AC-L</text>
-<text x="518" y="314" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#222">AC-N</text>
+<text x="518" y="184" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#222">AC1</text>
+<text x="518" y="314" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#222">AC2</text>
 <text x="632" y="184" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="end" font-weight="normal" fill="#222">+Vo 5 V</text>
 <text x="632" y="314" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="end" font-weight="normal" fill="#222">−Vo / GND</text>
 <text x="575" y="245" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#555">100–240 VAC</text>
@@ -68,11 +73,11 @@
 <text x="892" y="456" font-family="Arial, Helvetica, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#b71c1c">VCC = 3,3 V — niemals 5 V</text>
 <text x="892" y="478" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#555">Antennenbereich frei halten</text>
 <text x="62" y="385" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#b71c1c">Wichtig:</text>
-<text x="62" y="409" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#333">• F1 liegt nur in der Phase L — nicht in N.</text>
+<text x="62" y="409" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#333">• F1/F2 sichern beide Netzleiter ab; beide sind als potenziell phaseführend zu behandeln.</text>
 <text x="62" y="433" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#333">• MOV1 ist ungepolt und sitzt hinter der Sicherung zwischen L und N.</text>
-<text x="62" y="457" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#333">• Alle 230-V-Lötstellen mit passendem Schrumpfschlauch isolieren und mechanisch fixieren.</text>
+<text x="62" y="457" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#333">• Alle 230-V-Lötstellen isolieren und mechanisch fixieren.</text>
 <text x="62" y="481" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#333">• PE ist im aktuellen 2-adrigen Konzept nicht vorhanden und darf nicht improvisiert werden.</text>
-<text x="62" y="505" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#333">• Optionaler Netzschalter: nur 250-VAC-tauglich und vor F1; aktuell nicht im Gehäuse vorgesehen.</text>
+<text x="62" y="505" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#333">• Optionaler Netzschalter: zweipolig, 250 VAC, vor F1/F2; aktuell nicht vorgesehen.</text>
 <text x="62" y="529" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#333">• Vor erstem Netzbetrieb vollständige Prüfung durch eine Elektrofachkraft.</text>
-<text x="550" y="650" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#666">Gehäuse-WIP v0.5 / Schaltplan v0.1 — Sicherheitsrelevante Änderungen nur nach fachlicher Prüfung</text>
+<text x="550" y="650" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#666">Gehäuse-WIP v0.5 / Schaltplan v0.2 — Sicherheitsrelevante Änderungen nur nach fachlicher Prüfung</text>
 </svg>
