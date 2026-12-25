@@ -34,7 +34,7 @@ This is a planning BOM, not a final audited parts list. Verify ratings, dimensio
 | Qty | Part | Notes |
 |---:|---|---|
 | 1 | 2-core mains cable | Commonly 2 × 0.75 mm²; exact type depends on local requirements |
-| 1 | Certified cable gland/strain relief | Must match the actual cable outer diameter; the current Ø 8 mm hole is only a placeholder |
+| 1 | Certified M12 cable gland/strain relief | Must match the actual cable outer diameter; the current model has a reinforced Ø 12.2 mm bore |
 | 1 | Mains plug | Appropriate for the installation location |
 
 ### Option B: panel inlet
@@ -60,13 +60,13 @@ Option B is mechanically cleaner but needs more rear-panel space. Option A is sm
 
 | Qty | Part | Notes |
 |---:|---|---|
-| 4 | Lid screws | Current model assumes M2.5 self-tapping screws |
+| 4 | Lid screws | Current model assumes M2.5 self-tapping screws; shallow recesses are sized for typical pan/socket heads |
 | optional | M2.5 heat-set inserts + machine screws | Better for repeated opening/closing than self-tapping directly in plastic |
-| 1 set | M2/M2.5 board screws or standoffs | Needed because the current rails/pads do not yet mechanically lock the boards |
-| 1 | Internal HV insulating cover | Not yet modeled; should cover the complete mains bay |
-| 1 set | Small screws/standoffs for HV cover | Sized after the cover design |
+| 1 set | M2/M2.5 board screws, standoffs, or retention straps | Still needed because the rails/pads/end stops do not positively lock every board |
+| 1 | Internal HV insulating cover | Modeled as a separate printed part in v0.5; preferably print in red or another warning color |
+| 4 | M2 screws for HV cover | Current concept uses four internal posts and recessed heads; likely M2 × 8–10 mm self-tapping, verify after print |
 | 1 | Electricity hazard label | Standard symbol, for example ISO 7010 W012 |
-| optional | Red paint/marker or red filament | Highlight the raised `GEFAHR 230V` lid marking |
+| optional | Red paint/marker or red filament | Highlight the raised electricity-hazard pictogram and internal HV cover |
 
 ## Material recommendation
 
