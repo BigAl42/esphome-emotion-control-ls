@@ -12,9 +12,11 @@ units("mm")
 # - the input-protection area reserves space for a 1 A/250 VAC slow-blow fuse
 #   and a 10D561K MOV on a small carrier/perfboard
 #
-# SAFETY: 230 VAC work requires a properly rated fuse, cable gland/strain relief,
-# insulated joints, adequate creepage/clearance, and a certified flame-rated enclosure
-# for real use. This model is a mechanical fit prototype only.
+# ACHTUNG / DANGER: 230 VAC can cause death, fire, and serious injury.
+# This model is a mechanical fit prototype only, not a certified enclosure and
+# not a complete electrical design. Real use requires a properly rated fuse,
+# cable gland/strain relief, insulated joints, adequate creepage/clearance,
+# a flame-rated enclosure system, and review by a qualified electrician.
 
 outer_l = 132
 outer_w = 64
@@ -99,7 +101,7 @@ _lid_holes = cyl(1.6, 10, segs=24, at=[
   (screw_x, -screw_y, 29),
   (screw_x, screw_y, 29)
 ])
-_warning_text = text3d("230V", size=5, depth=0.6) | move(-40, 0, 31)
+_warning_text = text3d("GEFAHR 230V", size=4.2, depth=0.8) | move(-42, 0, 30.6)
 _lid_asm = box(outer_l, outer_w, 3, z0=28)
   | bevel(vertical, corner_r, segs=2)
   | add(_warning_text)

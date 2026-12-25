@@ -1,6 +1,8 @@
 # WORK IN PROGRESS: D1 mini + CC2500 + HLK-PM01 enclosure
 
-> **Status: mechanical fit study / work in progress. Do not treat this as a finished or certified 230 VAC enclosure.**
+> **ACHTUNG – LEBENSGEFÄHRLICHE NETZSPANNUNG / DANGER – MAINS VOLTAGE**
+>
+> This design contains a 230 VAC power-supply area. 230 VAC can cause death, fire, and serious injury. This is an experimental mechanical fit study, **not** a certified enclosure and **not** a complete electrical design. Do not connect it to mains power in its current state. See [SAFETY.md](SAFETY.md).
 
 This folder contains the current parametric enclosure concept for the ESPHome Emotion Control L&S gateway hardware:
 
@@ -9,22 +11,9 @@ This folder contains the current parametric enclosure concept for the ESPHome Em
 - **HLK-PM01** 230 VAC to 5 VDC power supply
 - reserved input-protection area for a **1 A / 250 VAC slow-blow fuse** and a **10D561K MOV**
 
-## Safety warning
+## Status
 
-The HLK-PM01 is a mains-voltage power supply. This model is only a printable mechanical prototype and is **not** a certified enclosure or complete electrical design. Real 230 VAC use requires at minimum:
-
-- correctly rated fuse and MOV installed according to the HLK-PM01 datasheet
-- suitable cable gland and strain relief
-- insulated joints and appropriate heat shrink
-- adequate creepage and clearance distances
-- flame-rated/enclosed construction appropriate for mains equipment
-- review by someone qualified to work on mains-voltage equipment
-
-Do not power the assembly from mains voltage in this prototype state.
-
-## Current design state
-
-The current model version is **v0.2**.
+**Version v0.3-WIP — mechanical prototype only.** The design is suitable for checking fit, printability, and layout. It is not ready for permanent mains operation.
 
 Implemented:
 
@@ -35,21 +24,27 @@ Implemented:
 - D1 mini support rails with front USB opening
 - CC2500 support pad with the antenna area kept clear
 - divider passage for 5 V/GND wiring
-- screw-down lid with `230V` marking
+- screw-down lid with raised `GEFAHR 230V` marking
 - ventilation slots on the low-voltage side
 
-Known open items:
+Important open items:
 
 - exact fuse holder/carrier-board footprint and mounting method
-- exact AC cable diameter and cable-gland selection
+- exact AC input method: fixed cable + gland versus panel-mount IEC inlet
 - final creepage/clearance review for the real wiring layout
 - board retention: the current rails/pads position the boards but do not yet clamp or screw them down
-- connector/cable strain relief inside the low-voltage bay
-- print-material suitability for real mains use
+- internal insulating cover over the complete HV bay
+- print-material suitability and flammability assessment
+- review by a qualified electrician before any mains-voltage test
+
+## Required reading
+
+- [SAFETY.md](SAFETY.md) — hazard warning, disclaimer, and safer construction options
+- [BOM.md](BOM.md) — proposed parts list for minimum and improved builds
 
 ## Placement diagram
 
-![Placement diagram](diagrams/einbauplan-v0.2.png)
+![Placement diagram](diagrams/einbauplan-v0.3.png)
 
 ## Files
 
@@ -57,7 +52,7 @@ Known open items:
 - `exports/` — generated STL and 3MF files
 - `renders/` — preview renderings
 - `drawings/enclosure.svg` — generated drawing/blueprint output
-- `diagrams/einbauplan-v0.2.png` — annotated placement and wiring diagram
+- `diagrams/einbauplan-v0.3.png` — annotated placement and wiring diagram
 
 Useful print files:
 
