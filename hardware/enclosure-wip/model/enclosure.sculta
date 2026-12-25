@@ -106,7 +106,7 @@ _lid_asm = box(outer_l, outer_w, 3, z0=28)
   | cut(_lid_holes)
   | mat("lid_bluegray", color=(0.34, 0.48, 0.62), metallic=0.0, roughness=0.55)
 
-lid = _lid_asm | move(0, 72, 0)
+lid = _lid_asm | move(0, 72, -28)
 
 # Compact geometric verification output
 section(base, 8.0)
