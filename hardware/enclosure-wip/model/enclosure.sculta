@@ -1,0 +1,114 @@
+units("mm")
+
+# Parametric first-pass enclosure for:
+# - Wemos/Lolin D1 mini ESP8266, assumed 34.2 x 25.6 mm
+# - CC2500 module, 12.2 x 18.5 x 2.2 mm
+# - HLK-PM01 230 VAC to 5 VDC supply, 34 x 20 x 15 mm
+#
+# Prototype assumptions, not a certified mains enclosure:
+# - 2 mm walls, M2.5 self-tapping lid screws
+# - low-wide layout with a separated HV supply bay and room for wiring/fuse hardware
+# - HLK-PM01 pins are assumed to protrude 5 mm below the module body
+# - the input-protection area reserves space for a 1 A/250 VAC slow-blow fuse
+#   and a 10D561K MOV on a small carrier/perfboard
+#
+# SAFETY: 230 VAC work requires a properly rated fuse, cable gland/strain relief,
+# insulated joints, adequate creepage/clearance, and a certified flame-rated enclosure
+# for real use. This model is a mechanical fit prototype only.
+
+outer_l = 132
+outer_w = 64
+base_h = 28
+wall = 2
+floor = 2
+corner_r = 2
+
+# Enclosure reference positions
+screw_x = 60
+screw_y = 26
+divider_x = -16
+
+# Component envelopes used only for spatial validation
+_d1_ref = box(25.6, 34.2, 10.0, at=(18, -11, 10.0))
+_cc_ref = box(12.2, 18.5, 8.0, at=(44, 11, 9.0))
+_hlk_ref = box(34, 20, 15, at=(-40, 0, 12.5))
+_fuse_ref = box(9, 5, 10, at=(-43, -20, 11))
+_mov_ref = box(11, 5, 12, at=(-29, -20, 12))
+assert clearance(_fuse_ref, _mov_ref) >= 2.0, "Fuse and MOV envelopes too close"
+assert clearance(_fuse_ref, _hlk_ref) >= 5.0, "Fuse envelope too close to HLK"
+assert clearance(_mov_ref, _hlk_ref) >= 5.0, "MOV envelope too close to HLK"
+assert clearance(_d1_ref, _cc_ref) >= 4.0, "D1 mini and CC2500 envelopes too close"
+assert clearance(_hlk_ref, _d1_ref) >= 18.0, "HLK and D1 envelopes too close"
+assert clearance(_hlk_ref, _cc_ref) >= 18.0, "HLK and CC2500 envelopes too close"
+
+# Base shell and internal features
+_bosses = cyl(2.8, 26, segs=32, at=[
+  (-screw_x, -screw_y, 15),
+  (-screw_x, screw_y, 15),
+  (screw_x, -screw_y, 15),
+  (screw_x, screw_y, 15)
+])
+_pilot_holes = cyl(1.1, 14, segs=24, at=[
+  (-screw_x, -screw_y, 21),
+  (-screw_x, screw_y, 21),
+  (screw_x, -screw_y, 21),
+  (screw_x, screw_y, 21)
+])
+_divider = box(2, 58, 24, at=(divider_x, 0, 14))
+_d1_rails = box(2.5, 30, 3, at=[(7.5, -11, 3.5), (28.5, -11, 3.5)])
+_cc_pad = box(16, 22, 2, at=(44, 11, 3))
+_hlk_frame = box(38, 24, 7, at=(-40, 0, 5.5))
+  | cut(box(32, 18, 9, at=(-40, 0, 5.5)))
+_prot_rails = box(2, 14, 4, at=[(-49, -20, 4), (-21, -20, 4)])
+_tie_anchor = box(16, 5, 6, at=(-40, 23, 5))
+  | cut(box(10, 6, 3, at=(-40, 23, 3.5)))
+
+# Cable/wall opening cutters
+_usb_cut = box(11, 8, 6, at=(18, -32, 8.5))
+_ac_entry_cut = cyl(4, 8, segs=32, axis=y, at=(-40, 32, 12))
+_divider_passage = box(6, 9, 8, at=(divider_x, 12, 8))
+_vent_cuts = box(6, 2.4, 10, at=[
+  (66, -15, 15), (66, -9, 15), (66, -3, 15),
+  (66, 3, 15), (66, 9, 15), (66, 15, 15)
+])
+
+_base_shell = box(outer_l, outer_w, base_h, z0=0)
+  | bevel(vertical, corner_r, segs=2)
+  | shell(wall, open_top=true)
+
+base = _base_shell
+  | add(_bosses)
+  | add(_divider)
+  | add(_d1_rails)
+  | add(_cc_pad)
+  | add(_hlk_frame)
+  | add(_prot_rails)
+  | add(_tie_anchor)
+  | cut(_pilot_holes)
+  | cut(_usb_cut)
+  | cut(_ac_entry_cut)
+  | cut(_divider_passage)
+  | cut(_vent_cuts)
+  | mat("base_gray", color=(0.34, 0.37, 0.40), metallic=0.0, roughness=0.62)
+
+# Flat screw-down lid. The lid is first modeled in assembly position,
+# then moved beside the base for a print-plate-friendly scene export.
+_lid_holes = cyl(1.6, 10, segs=24, at=[
+  (-screw_x, -screw_y, 29),
+  (-screw_x, screw_y, 29),
+  (screw_x, -screw_y, 29),
+  (screw_x, screw_y, 29)
+])
+_warning_text = text3d("230V", size=5, depth=0.6) | move(-40, 0, 31)
+_lid_asm = box(outer_l, outer_w, 3, z0=28)
+  | bevel(vertical, corner_r, segs=2)
+  | add(_warning_text)
+  | cut(_lid_holes)
+  | mat("lid_bluegray", color=(0.34, 0.48, 0.62), metallic=0.0, roughness=0.55)
+
+lid = _lid_asm | move(0, 72, 0)
+
+# Compact geometric verification output
+section(base, 8.0)
+section(base, 15.0)
+clearance(_d1_ref, _cc_ref)
