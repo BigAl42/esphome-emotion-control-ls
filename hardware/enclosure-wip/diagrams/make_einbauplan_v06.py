@@ -47,8 +47,8 @@ for x in (-55.5,-14):
 
 # AC entry and tie anchor
 ax.add_patch(Circle((-40,32), 6.1, facecolor='none', edgecolor='#c51820', lw=2.1, zorder=5))
-rect(-40, 21.5, 16, 4, '#f2f3f4', ec='#59636a', lw=1.4, z=4)
-rect(-40, 21.5, 10, 3, '#d7dde1', ec='#8b969e', lw=0.8, z=5)
+rect(-40, 21, 16, 3, '#f2f3f4', ec='#59636a', lw=1.4, z=4)
+rect(-40, 21, 10, 3, '#d7dde1', ec='#8b969e', lw=0.8, z=5)
 
 # HLK frame and HLK module, shifted toward rear (+Y)
 rect(-40, 5, 38, 24, '#8195a5', ec='#4d6373', lw=1.5, z=3)
@@ -88,7 +88,7 @@ ax.plot([6,37], [-2,6], color='#6a3ea1', lw=1.5, zorder=8)
 
 # Labels
 label('M12-Kabelverschraubung\nBohrung Ø 12,2 mm\nKabel ≤ 6,5 mm wählen', (-40,32), (-75,36.5))
-label('Kabelbinder-Anker\nZugentlastung AC-Zuleitung', (-40,21.5), (-75,25))
+label('Kabelbinder-Anker\nZugentlastung AC-Zuleitung', (-40,21), (-75,25))
 label('HLK-PM01 34 × 20 mm\nPins nach unten in die Aussparung', (-40,5), (-75,5))
 label('Schutzträger 36 × 18 mm\nF1/F2 TE5 1 A träge\nMOV 10D561K stehend', (-35,-22), (-75,-31))
 label('5-V/Signal-Durchführung\nin der Trennwand', (-8,12), (-4,34))

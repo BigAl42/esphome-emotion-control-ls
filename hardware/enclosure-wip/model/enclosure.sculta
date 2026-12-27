@@ -90,14 +90,14 @@ _cc_pad = box(16, 22, 2, at=(44, 11, 3))
 _hlk_frame = box(38, 24, 7, at=(-40, 5, 5.5))
   | cut(box(32, 18, 9, at=(-40, 5, 5.5)))
 _prot_rails = box(2, prot_board_w, 2.2, at=[(-50, prot_board_y, 3.1), (-20, prot_board_y, 3.1)])
-_tie_anchor = box(16, 4, 6, at=(-40, 21.5, 5))
-  | cut(box(10, 6, 3, at=(-40, 21.5, 3.5)))
+_tie_anchor = box(16, 3, 6, at=(-40, 21, 5))
+  | cut(box(10, 6, 3, at=(-40, 21, 3.5)))
 _hv_post_positions = [(-55.5, -23), (-55.5, 23), (-14, -23), (-14, 23)]
 _hv_cover_posts = cyl(2.2, 22.1, segs=32, at=[(x, y, 13.05) for (x, y) in _hv_post_positions])
 _hv_cover_pilots = cyl(0.9, 9.5, segs=24, at=[(x, y, 19.4) for (x, y) in _hv_post_positions])
 _ac_entry_reinforcement = cyl(9, 3, segs=48, axis=y, at=(-40, 30.5, 16))
 # Conservative inner locknut/body envelope for a typical M12 gland (body Ø 17.2 mm, 4 mm inside the wall).
-_gland_inner_ref = cyl(8.6, 4, segs=48, axis=y, at=(-40, 28, 16))
+_gland_inner_ref = cyl(8.6, 4, segs=48, axis=y, at=(-40, 27, 16))
 # This rib is the positive-Y end stop; it stops the carrier sliding toward the HLK.
 _prot_end_stops = box(38, 1.6, 6, at=(prot_board_x, -10.8, 5))
 _prot_x_stops = box(1.6, 6, 6, at=[(-54, -15.3, 5), (-16, -15.3, 5)])
