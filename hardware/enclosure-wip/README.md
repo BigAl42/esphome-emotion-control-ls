@@ -45,12 +45,17 @@ Important open items:
 - [SAFETY.md](SAFETY.md) — hazard warning, disclaimer, and safer construction options
 - [BOM.md](BOM.md) — proposed parts list for minimum and improved builds
 - [PRINTING.md](PRINTING.md) — print orientation, slicing, fit checks, and assembly sequence
+- [230V input schematic](diagrams/230v-input-schematic.svg) — fuse/MOV/HLK wiring concept
 
 ## Placement diagram
 
 ![Placement diagram](diagrams/einbauplan-v0.5.png)
 
 ![Internal HV cover](renders/enclosure-hv-cover.png)
+
+## 230 V input wiring concept
+
+![230 V input schematic](diagrams/230v-input-schematic.svg)
 
 ## Files
 

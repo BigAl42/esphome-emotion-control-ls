@@ -15,9 +15,9 @@ This is a planning BOM, not a final audited parts list. Verify ratings, dimensio
 
 | Qty | Part | Example specification | Notes |
 |---:|---|---|---|
-| 1 | F1 fuse | 1 A / 250 VAC, slow-blow | In the line/phase conductor; use a PCB/radial fuse or properly rated holder |
-| 1 | MOV1 | 10D561K | After the fuse across L/N, following the HLK-PM01 application circuit |
-| 1 | Small carrier/perfboard | approx. 32 × 14 mm in current layout | Final footprint depends on fuse/MOV lead spacing |
+| 2 | F1/F2 fuses | 1 A / 250 VAC, slow-blow, TE5 radial | One in each incoming conductor because Euro/Schuko plugs are not polarized; example: Littelfuse 39211000000 or equivalent |
+| 1 | MOV1 | 10D561K, 10 mm disc | After the two fuses across both incoming conductors; example: Bourns MOV-10D561K or equivalent |
+| 1 | Small carrier/perfboard | approx. 32 × 14 mm in current layout | Very tight with two TE5 fuses plus MOV; verify final footprint and lead spacing before assembly |
 
 ## Improved input protection
 
@@ -60,11 +60,11 @@ Option B is mechanically cleaner but needs more rear-panel space. Option A is sm
 
 | Qty | Part | Notes |
 |---:|---|---|
-| 4 | Lid screws | Current model assumes M2.5 self-tapping screws; shallow recesses are sized for typical pan/socket heads |
+| 4 | Lid screws | Current model assumes M2.5 × 10 mm self-tapping screws; shallow recesses are sized for typical pan/socket heads |
 | optional | M2.5 heat-set inserts + machine screws | Better for repeated opening/closing than self-tapping directly in plastic |
 | 1 set | M2/M2.5 board screws, standoffs, or retention straps | Still needed because the rails/pads/end stops do not positively lock every board |
 | 1 | Internal HV insulating cover | Modeled as a separate printed part in v0.5; preferably print in red or another warning color |
-| 4 | M2 screws for HV cover | Current concept uses four internal posts and recessed heads; likely M2 × 8–10 mm self-tapping, verify after print |
+| 4 | M2 screws for HV cover | Current concept uses four internal posts and recessed heads; start with M2 × 8 mm self-tapping, verify after print |
 | 1 | Electricity hazard label | Standard symbol, for example ISO 7010 W012 |
 | optional | Red paint/marker or red filament | Highlight the raised electricity-hazard pictogram and internal HV cover |
 
