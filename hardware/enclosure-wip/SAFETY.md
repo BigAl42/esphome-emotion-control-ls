@@ -36,7 +36,7 @@ Treat it as a prototype only and improve it in at least these ways:
 
 1. Add a separate internal insulating cover over the complete HV bay so opening the outer lid does not directly expose mains parts.
 2. Use a proper panel-mount mains inlet or a certified cable gland/strain relief matched to the exact cable diameter; do not pass a loose cable through a bare printed hole.
-3. Install the input protection close to the entry: fuse in the line conductor, then MOV across L/N.
+3. Install the input protection close to the entry. Because Euro/Schuko plugs are not polarized, protect both incoming conductors with F1/F2 and place the MOV after the fuses across the two conductors; never assume which conductor is phase or neutral.
 4. Prefer soldered/PCB-mounted mains connections with heat-shrink insulation or properly rated enclosed terminals; avoid loose twisted joints.
 5. Mechanically fix every board and cable so no part can move onto the HLK-PM01 input pins.
 6. Keep the low-voltage and mains wiring separated; cross only through the planned divider passage with short, controlled routing.
@@ -49,12 +49,12 @@ Treat it as a prototype only and improve it in at least these ways:
 
 Minimum currently reserved in the model:
 
-- **F1:** 1 A / 250 VAC slow-blow fuse in the line conductor
-- **MOV1:** 10D561K after the fuse across L/N
+- **F1/F2:** 1 A / 250 VAC slow-blow TE5 fuse in each incoming conductor
+- **MOV1:** 10D561K after the fuses across the two incoming conductors
 
 Improved input filtering recommended by the HLK-PM01 application circuit:
 
-- **C1:** 0.1 µF / 275 VAC X2 capacitor across L/N
+- **C1:** 0.1 µF / 275 VAC X2 capacitor across the two incoming conductors
 - **L1:** common-mode choke, approximately 10–30 mH, current rating appropriate for the input current
 
 The improved version requires more space and should be planned before finalizing the HV carrier board.

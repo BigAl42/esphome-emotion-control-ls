@@ -9,34 +9,35 @@ This folder contains the current parametric enclosure concept for the ESPHome Em
 - Wemos/Lolin-style **D1 mini ESP8266**
 - **CC2500** 2.4 GHz radio module without external antenna
 - **HLK-PM01** 230 VAC to 5 VDC power supply
-- reserved input-protection area for a **1 A / 250 VAC slow-blow fuse** and a **10D561K MOV**
+- reserved input-protection area for two **1 A / 250 VAC TE5 slow-blow fuses** and one **10D561K MOV**
 
 ## Status
 
-**Version v0.5-WIP — mechanical prototype only.** The design is suitable for checking fit, printability, and layout. It is not ready for permanent mains operation.
+**Version v0.6-WIP — mechanical prototype only.** The design is suitable for checking fit, printability, and layout. It is not ready for permanent mains operation.
 
 Implemented:
 
 - separated HV supply bay and low-voltage electronics bay
 - HLK-PM01 perimeter frame with space for protruding pins
-- carrier area for fuse + MOV protection board with end stops
-- separate red insulating cover over the HV bay, screw-mounted on four internal posts
-- reinforced **M12 cable-gland opening** with Ø 12.2 mm bore; final gland must match the actual cable
+- 36 × 18 mm carrier pocket for the two-fuse + MOV protection board, with X/Y end stops
+- separate red insulating cover over the HV bay, screw-mounted on four internal posts and raised to clear the upright MOV envelope
+- reinforced **M12 cable-gland opening** with Ø 12.2 mm bore, raised to clear the internal cable-tie anchor; final gland must match the actual cable
 - cable-tie anchor near the AC entry
 - D1 mini support rails with front USB opening
 - CC2500 support pad with the antenna area kept clear
 - reduced divider passage for 5 V/GND wiring plus internal wire-guide ribs
 - reinforced corner bosses and triangular divider-support gussets
 - recessed screw-head seats in the outer lid and HV cover
+- manufacturer-sized envelopes for two TE5 fuses and the upright MOV, with automated clearance assertions
 - screw-down lid with raised electricity-hazard pictogram
 - ventilation slots on the low-voltage side
 
 Important open items:
 
-- exact fuse holder/carrier-board footprint and mounting method
-- exact cable type/outer diameter and matching M12 cable gland
+- final copper/lead layout on the 36 × 18 mm carrier; the model validates component bodies, not copper creepage
+- exact cable type/outer diameter; the current M12 gland concept is limited to cable up to 6.5 mm
 - final creepage/clearance review for the real wiring layout
-- board retention is improved but still not a final positive locking/screwing concept for every board
+- board retention is improved sideways but still not a final positive vertical locking/screwing concept for every board
 - print-material suitability and flammability assessment
 - review by a qualified electrician before any mains-voltage test
 
@@ -49,7 +50,7 @@ Important open items:
 
 ## Placement diagram
 
-![Placement diagram](diagrams/einbauplan-v0.5.png)
+![Placement diagram](diagrams/einbauplan-v0.6.png)
 
 ![Internal HV cover](renders/enclosure-hv-cover.png)
 
@@ -63,7 +64,8 @@ Important open items:
 - `exports/` — generated STL and 3MF files
 - `renders/` — preview renderings
 - `drawings/enclosure.svg` — generated drawing/blueprint output
-- `diagrams/einbauplan-v0.5.png` — annotated placement and wiring diagram
+- `diagrams/einbauplan-v0.6.png` — annotated placement and wiring diagram
+- `diagrams/make_einbauplan_v06.py` — matplotlib generator for the placement diagram
 
 Useful print files:
 
@@ -88,4 +90,4 @@ sculta eval --strict --critique --profile print --scene \
   model/enclosure.sculta
 ```
 
-Individual part exports currently require small temporary script variants that remove the other parts and place the exported part at Z=0.
+Individual part exports currently require small temporary script variants that remove the other parts and place the exported part at Z=0. Regenerate the placement diagram with `python3 diagrams/make_einbauplan_v06.py` from this folder; it requires Python matplotlib.

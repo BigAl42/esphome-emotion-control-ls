@@ -44,14 +44,15 @@ Before assembling electronics:
 1. Check that the lid sits flat on the base and all four screw holes align.
 2. Test the four HV-cover screw positions. The model assumes small M2 screws into printed posts; do not overtighten them.
 3. Check the HLK-PM01 pin clearance and make sure no printed flash or stringing remains in the pin cavity.
-4. Test the protection-carrier opening. The nominal carrier space is about 32 × 14 mm with small clearance.
-5. Measure the actual cable and cable gland before using the M12 entry. Drill or adjust the hole only while the enclosure is empty and unpowered.
-6. Remove sharp print artifacts that could damage cable insulation.
+4. Test the protection-carrier opening. The v0.6 carrier space is sized for a **36 × 18 mm** board with small clearance; check both X end stops and the positive-Y end stop.
+5. Confirm that the carrier layout keeps copper pads, solder filaments, and bent leads away from the pocket edges. The model validates the component bodies, not final copper creepage distances.
+6. Measure the actual cable before using the M12 entry. The intended M12 gland clamps only **3–6.5 mm**; do not force a larger cable into it. Drill or adjust the hole only while the enclosure is empty and unpowered.
+7. Remove sharp print artifacts that could damage cable insulation.
 
 ## Assembly sequence
 
 1. Flash/configure the D1 mini before final assembly.
-2. Fit the protection carrier with fuse and MOV in the HV bay.
+2. Fit the 36 × 18 mm protection carrier with both TE5 fuses and the upright MOV in the HV bay.
 3. Fit the HLK-PM01 with its pins downward into the frame recess.
 4. Route and mechanically secure the input wiring; install proper strain relief.
 5. Install the red HV cover and verify that it fully covers the HV bay.
@@ -65,5 +66,5 @@ Before assembling electronics:
 - certification or flammability validation of the final assembly
 - exact creepage/clearance compliance
 - final positive locking of every circuit board
-- cable-gland selection without knowing the real cable diameter
+- final cable selection/measured diameter; the current M12 concept is limited to cable up to 6.5 mm
 - electrical review of the fuse/MOV installation

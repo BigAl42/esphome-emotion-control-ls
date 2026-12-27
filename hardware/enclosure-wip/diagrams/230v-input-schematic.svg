@@ -74,10 +74,10 @@
 <text x="892" y="478" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#555">Antennenbereich frei halten</text>
 <text x="62" y="385" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#b71c1c">Wichtig:</text>
 <text x="62" y="409" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#333">• F1/F2 sichern beide Netzleiter ab; beide sind als potenziell phaseführend zu behandeln.</text>
-<text x="62" y="433" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#333">• MOV1 ist ungepolt und sitzt hinter der Sicherung zwischen L und N.</text>
+<text x="62" y="433" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#333">• MOV1 ist ungepolt und sitzt hinter F1/F2 zwischen den beiden Netzleitern.</text>
 <text x="62" y="457" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#333">• Alle 230-V-Lötstellen isolieren und mechanisch fixieren.</text>
 <text x="62" y="481" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#333">• PE ist im aktuellen 2-adrigen Konzept nicht vorhanden und darf nicht improvisiert werden.</text>
 <text x="62" y="505" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#333">• Optionaler Netzschalter: zweipolig, 250 VAC, vor F1/F2; aktuell nicht vorgesehen.</text>
 <text x="62" y="529" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#333">• Vor erstem Netzbetrieb vollständige Prüfung durch eine Elektrofachkraft.</text>
-<text x="550" y="650" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#666">Gehäuse-WIP v0.5 / Schaltplan v0.2 — Sicherheitsrelevante Änderungen nur nach fachlicher Prüfung</text>
+<text x="550" y="650" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#666">Gehäuse-WIP v0.6 / Schaltplan v0.3 — Sicherheitsrelevante Änderungen nur nach fachlicher Prüfung</text>
 </svg>
