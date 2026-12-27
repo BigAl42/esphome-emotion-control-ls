@@ -101,7 +101,7 @@ _gland_inner_ref = cyl(8.6, 4, segs=48, axis=y, at=(-40, 28, 16))
 # This rib is the positive-Y end stop; it stops the carrier sliding toward the HLK.
 _prot_end_stops = box(38, 1.6, 6, at=(prot_board_x, -10.8, 5))
 _prot_x_stops = box(1.6, 6, 6, at=[(-54, -15.3, 5), (-16, -15.3, 5)])
-_wire_guide = box(1.6, 16, 5, at=[(-24, 19, 4.5), (-54, 15, 4.5)])
+_wire_guide = box(1.6, 16, 5, at=[(-62, 22, 4.5), (-18.5, 22, 4.5)])
 
 assert clearance(_hv_cover_posts, _hlk_ref) >= 4.0, "HV cover posts collide with HLK envelope"
 assert clearance(_hv_cover_posts, _fuse1_ref) >= 3.0, "HV cover posts collide with fuse 1 envelope"
@@ -109,6 +109,7 @@ assert clearance(_hv_cover_posts, _fuse2_ref) >= 3.0, "HV cover posts collide wi
 assert clearance(_hv_cover_posts, _mov_ref) >= 3.0, "HV cover posts collide with MOV envelope"
 assert clearance(_gland_inner_ref, _tie_anchor) >= 2.0, "M12 gland envelope too close to cable-tie anchor"
 assert clearance(_gland_inner_ref, _hlk_ref) >= 5.0, "M12 gland envelope too close to HLK envelope"
+assert clearance(_wire_guide, _hlk_ref) >= 2.0, "Wire guide ribs collide with HLK envelope"
 
 # Cable/wall opening cutters
 _usb_cut = box(11, 8, 6, at=(18, -32, 8.5))
