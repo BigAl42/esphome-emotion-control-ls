@@ -38,6 +38,7 @@ Treat it as a prototype only and improve it in at least these ways:
 2. Use a proper panel-mount mains inlet or a certified cable gland/strain relief matched to the exact cable diameter; do not pass a loose cable through a bare printed hole.
 3. Install the input protection close to the entry. Because Euro/Schuko plugs are not polarized, protect both incoming conductors with F1/F2 and place the MOV after the fuses across the two conductors; never assume which conductor is phase or neutral.
 4. Prefer soldered/PCB-mounted mains connections with heat-shrink insulation or properly rated enclosed terminals; avoid loose twisted joints.
+   For a perfboard prototype, prefer pad-per-hole construction with insulated solder-side jumpers; continuous stripboard requires verified track breaks and additional inspection.
 5. Mechanically fix every board and cable so no part can move onto the HLK-PM01 input pins.
 6. Keep the low-voltage and mains wiring separated; cross only through the planned divider passage with short, controlled routing.
 7. Keep the CC2500 antenna area free of wires, screws, and the mains supply.

@@ -13,7 +13,7 @@ This folder contains the current parametric enclosure concept for the ESPHome Em
 
 ## Status
 
-**Version v0.6-WIP — mechanical prototype only.** The design is suitable for checking fit, printability, and layout. It is not ready for permanent mains operation.
+**Version v0.7-WIP — mechanical prototype only.** The design is suitable for checking fit, printability, and layout. It is not ready for permanent mains operation.
 
 Implemented:
 
@@ -28,13 +28,13 @@ Implemented:
 - reduced divider passage for 5 V/GND wiring plus internal wire-guide ribs
 - reinforced corner bosses and triangular divider-support gussets
 - recessed screw-head seats in the outer lid and HV cover
-- manufacturer-sized envelopes for two TE5 fuses and the upright MOV, with automated clearance assertions
+- manufacturer-sized envelopes for two horizontally mounted TE5 fuses and the upright MOV, with automated clearance assertions
 - screw-down lid with raised electricity-hazard pictogram
 - ventilation slots on the low-voltage side
 
 Important open items:
 
-- final copper/lead layout on the 36 × 18 mm carrier; the model validates component bodies, not copper creepage
+- physical copper/lead implementation on the 36 × 18 mm carrier; v0.7 documents a pad-per-hole concept, but the model still validates component bodies rather than copper creepage
 - exact cable type/outer diameter; the current M12 gland concept is limited to cable up to 6.5 mm
 - final creepage/clearance review for the real wiring layout
 - board retention is improved sideways but still not a final positive vertical locking/screwing concept for every board
@@ -50,7 +50,9 @@ Important open items:
 
 ## Placement diagram
 
-![Placement diagram](diagrams/einbauplan-v0.6.png)
+![Placement diagram](diagrams/einbauplan-v0.7.png)
+
+![Protection-carrier layout](diagrams/schutztraeger-layout-v0.7.png)
 
 ![Internal HV cover](renders/enclosure-hv-cover.png)
 
@@ -64,8 +66,10 @@ Important open items:
 - `exports/` — generated STL and 3MF files
 - `renders/` — preview renderings
 - `drawings/enclosure.svg` — generated drawing/blueprint output
-- `diagrams/einbauplan-v0.6.png` — annotated placement and wiring diagram
-- `diagrams/make_einbauplan_v06.py` — matplotlib generator for the placement diagram
+- `diagrams/einbauplan-v0.7.png` — annotated placement and wiring diagram
+- `diagrams/schutztraeger-layout-v0.7.png` — annotated protection-carrier layout concept
+- `diagrams/make_einbauplan_v07.py` — matplotlib generator for the placement diagram
+- `diagrams/make_schutztraeger_layout_v07.py` — matplotlib generator for the carrier-layout diagram
 
 Useful print files:
 
@@ -90,4 +94,4 @@ sculta eval --strict --critique --profile print --scene \
   model/enclosure.sculta
 ```
 
-Individual part exports currently require small temporary script variants that remove the other parts and place the exported part at Z=0. Regenerate the placement diagram with `python3 diagrams/make_einbauplan_v06.py` from this folder; it requires Python matplotlib.
+Individual part exports currently require small temporary script variants that remove the other parts and place the exported part at Z=0. Regenerate the diagrams with `python3 diagrams/make_einbauplan_v07.py` and `python3 diagrams/make_schutztraeger_layout_v07.py` from this folder; they require Python matplotlib.

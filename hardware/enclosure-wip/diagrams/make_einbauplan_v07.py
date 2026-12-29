@@ -1,4 +1,4 @@
-# Generates the annotated v0.6 placement diagram. Requires matplotlib.
+# Generates the annotated v0.7 placement diagram. Requires matplotlib.
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -25,7 +25,7 @@ def label(text, xy, xytext, ha='left'):
                 arrowprops=dict(arrowstyle='->', color='#26313b', lw=1.1), zorder=10)
 
 # Title and subtitle
-ax.text(-76, 45.5, 'Einbauplan v0.6 — Draufsicht bei abgenommenem Deckel', fontsize=19, weight='bold', color='#101820', ha='left')
+ax.text(-76, 45.5, 'Einbauplan v0.7 — Draufsicht bei abgenommenem Deckel', fontsize=19, weight='bold', color='#101820', ha='left')
 ax.text(-76, 42.2, 'Oben im Bild = Gehäuserückseite mit AC-Eintritt; alle Platinen werden von oben eingesetzt', fontsize=10.5, color='#333d46', ha='left')
 
 # Outer shell and inner cavity
@@ -66,12 +66,12 @@ rect(-54, -15.3, 1.6, 6, '#927f4f', ec='#5e4f2d', lw=0.8, z=5)
 rect(-16, -15.3, 1.6, 6, '#927f4f', ec='#5e4f2d', lw=0.8, z=5)
 
 # F1/F2 and MOV footprints on carrier
-rect(-48, -22, 4, 8.5, '#d94f4f', ec='#8a2222', lw=1.0, z=6)
-rect(-40.5, -22, 4, 8.5, '#d94f4f', ec='#8a2222', lw=1.0, z=6)
-rect(-27, -22, 5.9, 12.5, '#ec8b32', ec='#9b5415', lw=1.0, z=6)
-ax.text(-48, -22, 'F1', color='white', weight='bold', ha='center', va='center', fontsize=8, zorder=7)
-ax.text(-40.5, -22, 'F2', color='white', weight='bold', ha='center', va='center', fontsize=8, zorder=7)
-ax.text(-27, -22, 'MOV', color='white', weight='bold', ha='center', va='center', fontsize=8, zorder=7)
+rect(-45.38, -17.1, 8.5, 4, '#d94f4f', ec='#8a2222', lw=1.0, z=6)
+rect(-45.38, -24.72, 8.5, 4, '#d94f4f', ec='#8a2222', lw=1.0, z=6)
+rect(-27.6, -20.91, 5.9, 12.5, '#ec8b32', ec='#9b5415', lw=1.0, z=6)
+ax.text(-45.38, -17.1, 'F1', color='white', weight='bold', ha='center', va='center', fontsize=8, zorder=7)
+ax.text(-45.38, -24.72, 'F2', color='white', weight='bold', ha='center', va='center', fontsize=8, zorder=7)
+ax.text(-27.6, -20.91, 'MOV', color='white', weight='bold', ha='center', va='center', fontsize=8, zorder=7)
 
 # Low-voltage electronics
 rect(18, -11, 25.6, 34.2, '#b8e2b8', ec='#3e783e', lw=1.5, z=3)
@@ -113,6 +113,6 @@ legend_items=[
 ]
 ax.legend(handles=legend_items,loc='lower left',bbox_to_anchor=(0.01,0.0),frameon=True,fontsize=9)
 
-out=str(Path(__file__).resolve().parent / 'einbauplan-v0.6.png')
+out=str(Path(__file__).resolve().parent / 'einbauplan-v0.7.png')
 fig.savefig(out,bbox_inches='tight',facecolor=fig.get_facecolor())
 print(out)
