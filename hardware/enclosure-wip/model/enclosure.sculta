@@ -38,9 +38,9 @@ _cc_ref = box(12.2, 18.5, 8.0, at=(44, 11, 9.0))
 _hlk_ref = box(34, 20, 15, at=(-40, 5, 12.5))
 
 # Protection-carrier layout from manufacturer dimensions:
-# - Littelfuse 392 TE5 fuse body: 8.5 x 4.0 x 8.0 mm, 5.08 mm lead pitch
+# - Littelfuse 392 TE5 fuse body: 8.5 x 4.0 x 8.0 mm, 5.08 mm lead pitch along the 8.5 mm width
 # - Bourns MOV-10D561K body: max 12.5 mm diameter, max 15.5 mm high, max 5.9 mm thick
-# Fuses are rotated so their 4 mm depth uses the carrier length; the MOV remains upright.
+# Fuses are oriented with their lead pitch along X; the upright MOV lead spacing runs along Y.
 prot_board_l = 36
 prot_board_w = 18
 prot_board_t = 1.6
@@ -49,10 +49,15 @@ prot_board_y = -20.8
 prot_board_bottom = 4.2
 prot_board_top = prot_board_bottom + prot_board_t
 cover_z = 24.3
+fuse_center_x = prot_board_x - prot_board_l/2 + 3*2.54
+fuse1_center_y = prot_board_y - prot_board_w/2 + 5*2.54
+fuse2_center_y = prot_board_y - prot_board_w/2 + 2*2.54
+mov_center_x = prot_board_x - prot_board_l/2 + 10*2.54
+mov_center_y = prot_board_y - prot_board_w/2 + 3.5*2.54
 _prot_board_ref = box(prot_board_l, prot_board_w, prot_board_t, at=(prot_board_x, prot_board_y, prot_board_bottom + prot_board_t/2))
-_fuse1_ref = box(4, 8.5, 8, at=(-48, -22, prot_board_top + 4.2))
-_fuse2_ref = box(4, 8.5, 8, at=(-40.5, -22, prot_board_top + 4.2))
-_mov_ref = box(5.9, 12.5, 15.5, at=(-27, -22, prot_board_top + 8.25))
+_fuse1_ref = box(8.5, 4, 8, at=(fuse_center_x, fuse1_center_y, prot_board_top + 4.2))
+_fuse2_ref = box(8.5, 4, 8, at=(fuse_center_x, fuse2_center_y, prot_board_top + 4.2))
+_mov_ref = box(5.9, 12.5, 15.5, at=(mov_center_x, mov_center_y, prot_board_top + 8.25))
 assert clearance(_fuse1_ref, _fuse2_ref) >= 3.0, "Fuse envelopes too close"
 assert clearance(_fuse1_ref, _mov_ref) >= 3.0, "Fuse 1 and MOV envelopes too close"
 assert clearance(_fuse2_ref, _mov_ref) >= 3.0, "Fuse 2 and MOV envelopes too close"
