@@ -39,21 +39,21 @@ for x,y,col in [
     (c(2),r(5),'#b71c1c'),(c(4),r(5),'#b71c1c'),
     (c(2),r(2),'#1565c0'),(c(4),r(2),'#1565c0'),
     (c(10),r(5),'#b71c1c'),(c(10),r(2),'#1565c0'),
-    (c(13),r(5),'#b71c1c'),(c(13),r(2),'#1565c0')]:
+    (c(12),r(5),'#b71c1c'),(c(12),r(2),'#1565c0')]:
     hole(x,y,col)
 
 lw=2.2
 # A path: input -> F1 -> fused node -> upper MOV terminal -> HLK output
 ax.plot([-3.5,c(2)],[r(5),r(5)],color='#b71c1c',lw=lw,zorder=4)
-ax.plot([c(4),c(10),c(13)],[r(5),r(5),r(5)],color='#b71c1c',lw=lw,zorder=4)
+ax.plot([c(4),c(10),c(12)],[r(5),r(5),r(5)],color='#b71c1c',lw=lw,zorder=4)
 # B path: input -> F2 -> fused node -> lower MOV terminal -> HLK output
 ax.plot([-3.5,c(2)],[r(2),r(2)],color='#1565c0',lw=lw,zorder=4)
-ax.plot([c(4),c(10),c(13)],[r(2),r(2),r(2)],color='#1565c0',lw=lw,zorder=4)
+ax.plot([c(4),c(10),c(12)],[r(2),r(2),r(2)],color='#1565c0',lw=lw,zorder=4)
 
 ax.text(-4.2,r(5),'A Eingang',ha='right',va='center',fontsize=10,color='#b71c1c',weight='bold')
 ax.text(-4.2,r(2),'B Eingang',ha='right',va='center',fontsize=10,color='#1565c0',weight='bold')
-ax.text(c(13)+1.3,r(5),'A zum HLK',ha='left',va='center',fontsize=10,color='#b71c1c',weight='bold')
-ax.text(c(13)+1.3,r(2),'B zum HLK',ha='left',va='center',fontsize=10,color='#1565c0',weight='bold')
+ax.text(37.2,r(5),'A zum HLK',ha='left',va='center',fontsize=10,color='#b71c1c',weight='bold')
+ax.text(37.2,r(2),'B zum HLK',ha='left',va='center',fontsize=10,color='#1565c0',weight='bold')
 
 # pin-pitch annotations
 ax.annotate('',xy=(c(2),r(5)+2.8),xytext=(c(4),r(5)+2.8),arrowprops=dict(arrowstyle='<->',color='#7f1e1e',lw=1.0))
